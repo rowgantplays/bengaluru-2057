@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import { Color, InstancedMesh, Object3D } from 'three'
 import { DISTRICTS, ROADS, buildings, trees, parks, walks, lamps, type Item } from './city'
 
 const o = new Object3D(), col = new Color()
-function Many({ items, children }: { items: Item[]; children: ReactNode }) {
+export function Many({ items, children, onClick }: { items: Item[]; children: ReactNode; onClick?: (e: ThreeEvent<MouseEvent>) => void }) {
   const ref = useRef<InstancedMesh>(null)
   useLayoutEffect(() => {
     const m = ref.current!
@@ -17,7 +17,7 @@ function Many({ items, children }: { items: Item[]; children: ReactNode }) {
     m.instanceColor!.needsUpdate = true
     m.computeBoundingSphere()
   }, [items])
-  return <instancedMesh ref={ref} args={[undefined, undefined, items.length]}>{children}</instancedMesh>
+  return <instancedMesh ref={ref} args={[undefined, undefined, items.length]} onClick={onClick}>{children}</instancedMesh>
 }
 
 // cars and pedestrians loop along the road grid

@@ -10,6 +10,8 @@ export const DISTRICTS = [
 // seeded, so every player sees the same city
 let seed = 2027
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+export type Plot = { id: string; x: number; z: number; district: string }
+export const plots: Plot[] = []
 export const ROADS = Array.from({ length: 11 }, (_, i) => -100 + i * 20)
 export const buildings: Item[] = [], trees: V3[] = [], parks: Item[] = [], walks: Item[] = [], lamps: V3[] = []
 for (let x = -90; x <= 90; x += 20)
@@ -25,6 +27,7 @@ for (let x = -90; x <= 90; x += 20)
     }
     for (const dx of [-3.5, 3.5])
       for (const dz of [-3.5, 3.5]) {
+        if (rnd() < 0.35) { plots.push({ id: `${x + dx},${z + dz}`, x: x + dx, z: z + dz, district: d.name }); continue }
         const h = d.h[0] + rnd() * (d.h[1] - d.h[0])
         buildings.push({ p: [x + dx, 0.2 + h / 2, z + dz], s: [4 + rnd() * 2, h, 4 + rnd() * 2], c: d.colors[Math.floor(rnd() * 3)] })
       }
